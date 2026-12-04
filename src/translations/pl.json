@@ -1,0 +1,20 @@
+{
+  "card": {
+    "device_name": "Nazwa urządzenia",
+    "expand": "Rozwiń",
+    "collapse": "Zwiń",
+    "loading": "Ładowanie...",
+    "no_devices_found": "Nie znaleziono urządzeń dla integracji:",
+    "device_card_name": "Karta urządzenia",
+    "device_card_description": "Karta z podsumowaniem stanu urządzenia.",
+    "integration_card_name": "Karta integracji",
+    "integration_card_description": "Karta wyświetlająca wszystkie urządzenia z wybranej integracji.",
+    "hold_for_device": "Przytrzymaj, aby otworzyć stronę urządzenia"
+  },
+  "sections": {
+    "controls": "Sterowanie",
+    "configuration": "Konfiguracja",
+    "sensors": "Sensory",
+    "diagnostic": "Diagnostyka"
+  }
+}

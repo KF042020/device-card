@@ -8,6 +8,7 @@ Thank you for your interest in helping translate the Device Card! Translations m
 - French (fr)
 - Portuguese (pt)
 - Russian (ru)
+- Polish (pl)
 - _Your language could be next!_
 
 ## How to Add a Translation
@@ -93,6 +94,7 @@ Thank you for helping make the Device Card more accessible to everyone!
 | French               | fr     | 100%       | @warmfire540 |
 | Portuguese           | pt     | _progress_ | _your name_  |
 | Russian              | ru     | _progress_ | _your name_  |
+| Polish               | pl     | _progress_ | @KF042020    |
 | _Your language here_ | _code_ | _progress_ | _your name_  |
 
 ## Files Overview
