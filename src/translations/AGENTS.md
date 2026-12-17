@@ -13,15 +13,8 @@ This folder contains the JSON translation files used by the card and its visual 
 - Do not change key names just to improve wording; add compatibility or migrate callers first.
 - Keep JSON grouped according to the existing file style.
 
-## Home Assistant form schemas
-
-- Localize `ha-form` schema labels while constructing the schema, using the current `hass` instance.
-- Home Assistant's `computeLabel` callback receives the schema only. Do not assume it receives `hass` as a second argument or call the localizer from that callback without a valid `hass` reference.
-- Keep the callback itself independent of localization when labels have already been localized in the schema.
-
 ## Tests
 
 - Add or update tests whenever a translation key or its use changes.
 - Test the intended localized wording and the English fallback where relevant.
-- Test the actual callback contract for form labels by invoking `computeLabel(schema)` with one argument.
 - Run `yarn pass` before shipping translation changes.

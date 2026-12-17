@@ -4,6 +4,13 @@ Project instructions for AI coding agents (Claude Code, Cursor, Codex, etc.). Al
 
 Run `yarn pass` (format + typecheck + lint + test) before shipping changes. Use `yarn lint:fix` for import/type-import cleanups.
 
+## User-facing text and localization
+
+- All user-facing UI text must come from the translation files under `src/translations/`. Do not hardcode user-facing copy in TypeScript or Lit templates.
+- Use the project's `localize(hass, 'namespace.key')` helper to render translated text.
+- Keep complete phrases in translation files and use placeholders for dynamic values. Do not assemble language-dependent sentences from translated fragments or implement language-specific grammar or plural rules in code.
+- Read `src/translations/AGENTS.md` for translation-file rules and `src/cards/AGENTS.md` for card and editor implementation guidance.
+
 ## Scoped Guidance
 
 Read the nearest `AGENTS.md` before changing files in a subdirectory. Scoped files exist under `test/`, `src/cards/`, `src/common/`, `src/config/`, `src/delegates/`, `src/hass/`, `src/helpers/`, `src/html/`, `src/localize/`, `src/translations/`, and `src/types/`.
