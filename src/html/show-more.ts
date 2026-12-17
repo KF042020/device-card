@@ -5,7 +5,9 @@
  * allow sections to be expanded and collapsed.
  */
 
+import type { HomeAssistant } from '@homeassistant-extras/hass/types';
 import type { EntityInformation } from '@type/config';
+import { localize } from '@localize/localize';
 import { html, nothing } from 'lit';
 
 /**
@@ -23,6 +25,7 @@ export const chevron = (isExpanded: boolean, onToggleSection: () => void) =>
  * Renders the "Show more" footer for a section with hidden entities
  */
 export const showMore = (
+  hass: HomeAssistant,
   entities: EntityInformation[],
   isExpanded: boolean,
   size: number,
@@ -34,7 +37,7 @@ export const showMore = (
         ? nothing
         : html`
             <div class="show-more" @click=${onToggleSection}>
-              Show ${entities.length - size} more...
+              ${localize(hass, 'card.show_more', '{count}', String(entities.length - size))}
             </div>
           `
     }

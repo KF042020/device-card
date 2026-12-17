@@ -1,13 +1,16 @@
 import { chevron, showMore } from '@html/show-more';
 import { fixture } from '@open-wc/testing-helpers';
+import type { HomeAssistant } from '@homeassistant-extras/hass/types';
 import type { EntityInformation } from '@type/config';
 import { expect } from 'chai';
 import { type TemplateResult } from 'lit';
 
 describe('show-more.ts', () => {
   let mockEntities: EntityInformation[];
+  let mockHass: HomeAssistant;
 
   beforeEach(() => {
+    mockHass = { language: 'pl' } as HomeAssistant;
     mockEntities = [
       {
         entity_id: 'sensor.test_1',
@@ -66,7 +69,7 @@ describe('show-more.ts', () => {
         toggles += 1;
       };
 
-      const result = showMore(mockEntities, false, 1, onToggle);
+      const result = showMore(mockHass, mockEntities, false, 1, onToggle);
       const el = await fixture(result as TemplateResult);
 
       const showMoreEl = el.querySelector('.show-more') as HTMLElement;
@@ -98,7 +101,7 @@ describe('show-more.ts', () => {
 
   describe('showMore component', () => {
     it('should not render show more text when section is expanded', async () => {
-      const result = showMore(mockEntities, true, 1, () => {});
+      const result = showMore(mockHass, mockEntities, true, 1, () => {});
       const el = await fixture(result as TemplateResult);
 
       const showMoreText = el.querySelector('.show-more');
@@ -106,7 +109,21 @@ describe('show-more.ts', () => {
     });
 
     it('should show correct count of hidden entities when collapsed', async () => {
-      const result = showMore(mockEntities, false, 1, () => {});
+      const result = showMore(mockHass, mockEntities, false, 1, () => {});
+      const el = await fixture(result as TemplateResult);
+
+      const showMoreText = el.querySelector('.show-more');
+      expect(showMoreText?.textContent?.trim()).to.equal('Pokaż jeszcze 2...');
+    });
+
+    it('should use the English translation when Home Assistant is set to English', async () => {
+      const result = showMore(
+        { language: 'en' } as HomeAssistant,
+        mockEntities,
+        false,
+        1,
+        () => {},
+      );
       const el = await fixture(result as TemplateResult);
 
       const showMoreText = el.querySelector('.show-more');
@@ -114,11 +131,11 @@ describe('show-more.ts', () => {
     });
 
     it('should display correct message with different number of hidden entities', async () => {
-      const result = showMore(mockEntities, false, 2, () => {});
+      const result = showMore(mockHass, mockEntities, false, 2, () => {});
       const el = await fixture(result as TemplateResult);
 
       const showMoreText = el.querySelector('.show-more');
-      expect(showMoreText?.textContent?.trim()).to.equal('Show 1 more...');
+      expect(showMoreText?.textContent?.trim()).to.equal('Pokaż jeszcze 1...');
     });
   });
 });

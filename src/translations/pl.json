@@ -12,7 +12,8 @@
     "hold_for_device": "Przytrzymaj, aby otworzyć stronę urządzenia",
     "device_card_suggestion": "Karta urządzenia",
     "device_card_suggestion_with_entity": "Karta urządzenia z wybraną encją w nagłówku",
-    "integration_card_suggestion": "Karta integracji"
+    "integration_card_suggestion": "Karta integracji",
+    "show_more": "Pokaż jeszcze {count}..."
   },
   "sections": {
     "controls": "Sterowanie",
