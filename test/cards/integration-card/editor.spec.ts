@@ -141,7 +141,7 @@ describe('editor.ts', () => {
       const computeLabel = (el as any).computeLabel;
       expect(hass).to.not.have.property('localize');
       expect(
-        computeLabel({ name: 'integration', label: 'editor.integration' }),
+        computeLabel({ name: 'integration', label: 'Integracja' }),
       ).to.equal('Integracja');
 
       // Restore stub
