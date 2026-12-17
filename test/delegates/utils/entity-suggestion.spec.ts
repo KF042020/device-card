@@ -59,4 +59,28 @@ describe('entity-suggestion.ts', () => {
         .to.be.null;
     });
   });
+  it('uses Polish labels when the Home Assistant language is Polish', () => {
+    const polishHass = { ...mockHass, language: 'pl' } as HomeAssistant;
+
+    expect(getDeviceCardSuggestion(polishHass, 'light.kitchen')).to.deep.equal([
+      {
+        label: 'Karta urządzenia',
+        config: { type: 'custom:device-card', device_id: 'kitchen_device' },
+      },
+      {
+        label: 'Karta urządzenia z wybraną encją w nagłówku',
+        config: { type: 'custom:device-card', entity_id: 'light.kitchen' },
+      },
+    ]);
+
+    expect(
+      getIntegrationCardSuggestion(polishHass, 'light.kitchen'),
+    ).to.deep.equal([
+      {
+        label: 'Karta integracji',
+        config: { type: 'custom:integration-card', integration: 'hue' },
+      },
+    ]);
+  });
+
 });
