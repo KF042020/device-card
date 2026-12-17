@@ -37,6 +37,9 @@ describe('editor.ts', () => {
       areas: {},
       entities: {},
       devices: {},
+      language: 'pl',
+      localize: (key: string) =>
+        key.endsWith('.required') ? 'wymagane' : 'opcjonalne',
     } as any as HomeAssistant;
 
     if (!customElements.get('device-card-editor')) {
@@ -143,9 +146,9 @@ describe('editor.ts', () => {
       expect(computeLabelFn).to.be.a('function');
 
       // Test the compute label function
-      const testSchema = { name: 'test', label: 'Test Label' };
-      const result = computeLabelFn(testSchema);
-      expect(result).to.equal('Test Label');
+      const testSchema = { name: 'title', label: 'editor.card_title' };
+      const result = computeLabelFn(testSchema, hass);
+      expect(result).to.equal('Tytuł karty (opcjonalne)');
     });
   });
 
