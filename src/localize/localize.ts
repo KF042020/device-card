@@ -5,6 +5,7 @@ import * as en from '../translations/en.json';
 import * as fr from '../translations/fr.json';
 import * as pt from '../translations/pt.json';
 import * as ru from '../translations/ru.json';
+import * as pl from '../translations/pl.json';
 // Import other languages as needed above this line and in order
 
 /** Translation keys derived from the English source JSON. */
@@ -15,5 +16,6 @@ export const localize = createLocalize<TranslationKey>({
   fr,
   pt,
   ru,
+  pl,
   // Add more languages here in order
 });

@@ -1,5 +1,6 @@
 import type { CustomCardSuggestion } from '@homeassistant-extras/hass/data/lovelace_custom_cards';
 import type { HomeAssistant } from '@homeassistant-extras/hass/types';
+import { localize } from '@localize/localize';
 
 /**
  * Suggests the device card for an entity in Home Assistant's card picker
@@ -24,11 +25,11 @@ export const getDeviceCardSuggestion = (
 
   return [
     {
-      label: 'Device card',
+      label: localize(hass, 'card.device_card_suggestion'),
       config: { type: 'custom:device-card', device_id: deviceId },
     },
     {
-      label: 'Device card with entity state',
+      label: localize(hass, 'card.device_card_suggestion_with_entity'),
       config: { type: 'custom:device-card', entity_id: entityId },
     },
   ];
@@ -53,7 +54,7 @@ export const getIntegrationCardSuggestion = (
 
   return [
     {
-      label: 'Integration card',
+      label: localize(hass, 'card.integration_card_suggestion'),
       config: { type: 'custom:integration-card', integration },
     },
   ];
