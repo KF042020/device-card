@@ -67,7 +67,7 @@ describe('editor-schema.ts', () => {
       ]);
     });
 
-    it('uses translation keys for all editor labels and Polish text for selector options', async () => {
+    it('returns Polish labels directly and Polish text for selector options', async () => {
       callWSStub.resolves([
         { name: 'Device One', domain: 'device_one', integration_type: 'device' },
       ]);
@@ -75,16 +75,16 @@ describe('editor-schema.ts', () => {
       const schema = await getIntegrationSchema(mockHass, 'test_integration');
       expect(schema).to.have.lengthOf(6);
 
-      expect(schema[0]!.label).to.equal('editor.integration');
+      expect(schema[0]!.label).to.equal("Integracja");
 
       const content = schema[1] as any;
-      expect(content.label).to.equal('editor.content');
+      expect(content.label).to.equal("Zawartość");
       expect(content.schema.map((field: any) => field.label)).to.deep.equal([
-        'editor.card_title',
-        'editor.heading_icon',
-        'editor.preview_count',
-        'editor.sections_to_exclude',
-        'editor.section_display_order',
+        "Tytuł karty",
+        "Ikona nagłówka",
+        "Liczba encji w podglądzie",
+        "Sekcje do pominięcia",
+        "Kolejność wyświetlania sekcji (klikaj w kolejności)",
       ]);
       expect(content.schema[3].selector.select.options.map((option: any) => option.label))
         .to.deep.equal(sectionLabels);
@@ -92,43 +92,43 @@ describe('editor-schema.ts', () => {
         .to.deep.equal(sectionLabels);
 
       const layout = schema[2] as any;
-      expect(layout.label).to.equal('editor.integration_layout');
-      expect(layout.schema[0].schema[0].label).to.equal('editor.number_of_columns');
-      expect(layout.schema[0].schema[1].label).to.equal('editor.hide_title');
-      expect(layout.schema[1].label).to.equal('editor.devices_to_include');
-      expect(layout.schema[2].label).to.equal('editor.devices_to_exclude');
-      expect(layout.schema[3].label).to.equal('editor.device_sort');
-      expect(layout.schema[3].schema[0].schema[0].label).to.equal('editor.sort_by');
+      expect(layout.label).to.equal("Układ integracji");
+      expect(layout.schema[0].schema[0].label).to.equal("Liczba kolumn");
+      expect(layout.schema[0].schema[1].label).to.equal("Ukryj tytuł");
+      expect(layout.schema[1].label).to.equal("Urządzenia do uwzględnienia");
+      expect(layout.schema[2].label).to.equal("Urządzenia do wykluczenia");
+      expect(layout.schema[3].label).to.equal("Sortowanie urządzeń");
+      expect(layout.schema[3].schema[0].schema[0].label).to.equal("Sortuj według");
       expect(layout.schema[3].schema[0].schema[0].selector.select.options[0].label)
         .to.equal('Nazwa');
 
       const features = schema[3] as any;
-      expect(features.label).to.equal('editor.features');
-      expect(features.schema[0].label).to.equal('editor.enable_features');
+      expect(features.label).to.equal("Funkcje");
+      expect(features.schema[0].label).to.equal("Włącz funkcje");
       const featureOptions = features.schema[0].selector.select.options;
       expect(featureOptions.find((option: any) => option.value === 'flag_unavailable'))
         .to.deep.equal({
           label: 'Wyróżniaj niedostępne encje',
           value: 'flag_unavailable',
         });
-      expect(features.schema[1].label).to.equal('editor.entities_to_exclude');
+      expect(features.schema[1].label).to.equal("Encje do pominięcia");
       expect(features.schema[2].label)
-        .to.equal('editor.entities_with_inverted_percent_colors');
+        .to.equal("Encje z odwróconymi kolorami pasków procentowych (zielony dla niskich, czerwony dla wysokich)");
 
       const sort = schema[4] as any;
-      expect(sort.label).to.equal('editor.sort_options');
-      expect(sort.schema[0].schema[0].label).to.equal('editor.sort_type');
+      expect(sort.label).to.equal("Opcje sortowania");
+      expect(sort.schema[0].schema[0].label).to.equal("Kryterium sortowania");
       expect(sort.schema[0].schema[0].selector.select.options.map((option: any) => option.label))
         .to.deep.equal(['Domena', 'ID encji', 'Nazwa', 'Stan']);
       expect(sort.schema[0].schema[1].selector.select.options.map((option: any) => option.label))
         .to.deep.equal(['Rosnąco', 'Malejąco']);
 
       const interactions = schema[5] as any;
-      expect(interactions.label).to.equal('editor.interactions');
+      expect(interactions.label).to.equal("Interakcje");
       expect(interactions.schema.map((field: any) => field.label)).to.deep.equal([
-        'editor.tap_action',
-        'editor.hold_action',
-        'editor.double_tap_action',
+        "Akcja po kliknięciu",
+        "Akcja po przytrzymaniu",
+        "Akcja po podwójnym kliknięciu",
       ]);
     });
   });
@@ -150,24 +150,24 @@ describe('editor-schema.ts', () => {
       getDeviceEntitiesStub.restore();
     });
 
-    it('uses translation keys for schema labels and Polish text for selector options', () => {
+    it('returns Polish schema labels and Polish text for selector options', () => {
       const schema = getDeviceSchema(mockHass, {
         device_id: 'device_1',
         title: 'My Device',
       });
 
       expect(schema).to.have.lengthOf(6);
-      expect(schema[0]!.label).to.equal('editor.device');
-      expect(schema[1]!.label).to.equal('editor.entity');
+      expect(schema[0]!.label).to.equal("Urządzenie");
+      expect(schema[1]!.label).to.equal("Encja (zamiast wyboru urządzenia lub do wyświetlania stanu)");
 
       const content = schema[2] as any;
-      expect(content.label).to.equal('editor.content');
+      expect(content.label).to.equal("Zawartość");
       expect(content.schema.map((field: any) => field.label)).to.deep.equal([
-        'editor.card_title',
-        'editor.heading_icon',
-        'editor.preview_count',
-        'editor.sections_to_exclude',
-        'editor.section_display_order',
+        "Tytuł karty",
+        "Ikona nagłówka",
+        "Liczba encji w podglądzie",
+        "Sekcje do pominięcia",
+        "Kolejność wyświetlania sekcji (klikaj w kolejności)",
       ]);
       expect(content.schema[3].selector.select.options.map((option: any) => option.label))
         .to.deep.equal(sectionLabels);
@@ -175,8 +175,8 @@ describe('editor-schema.ts', () => {
         .to.deep.equal(sectionLabels);
 
       const features = schema[3] as any;
-      expect(features.label).to.equal('editor.features');
-      expect(features.schema[0].label).to.equal('editor.enable_features');
+      expect(features.label).to.equal("Funkcje");
+      expect(features.schema[0].label).to.equal("Włącz funkcje");
       const featureOptions = features.schema[0].selector.select.options;
       expect(featureOptions.map((option: any) => option.label)).to.deep.equal([
         'Użyj zdjęcia encji',
@@ -190,20 +190,20 @@ describe('editor-schema.ts', () => {
         'Pokaż ukryte encje',
         'Wyróżniaj niedostępne encje',
       ]);
-      expect(features.schema[1].label).to.equal('editor.entities_to_exclude');
+      expect(features.schema[1].label).to.equal("Encje do pominięcia");
       expect(features.schema[2].label)
-        .to.equal('editor.entities_with_inverted_percent_colors');
+        .to.equal("Encje z odwróconymi kolorami pasków procentowych (zielony dla niskich, czerwony dla wysokich)");
 
       const sort = schema[4] as any;
-      expect(sort.label).to.equal('editor.sort_options');
-      expect(sort.schema[0].schema[0].label).to.equal('editor.sort_type');
+      expect(sort.label).to.equal("Opcje sortowania");
+      expect(sort.schema[0].schema[0].label).to.equal("Kryterium sortowania");
 
       const interactions = schema[5] as any;
-      expect(interactions.label).to.equal('editor.interactions');
+      expect(interactions.label).to.equal("Interakcje");
       expect(interactions.schema.map((field: any) => field.label)).to.deep.equal([
-        'editor.tap_action',
-        'editor.hold_action',
-        'editor.double_tap_action',
+        "Akcja po kliknięciu",
+        "Akcja po przytrzymaniu",
+        "Akcja po podwójnym kliknięciu",
       ]);
     });
   });
