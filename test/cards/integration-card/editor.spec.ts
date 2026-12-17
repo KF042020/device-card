@@ -43,8 +43,6 @@ describe('editor.ts', () => {
     hass = {
       callWS: () => Promise.resolve([]),
       language: 'pl',
-      localize: (key: string) =>
-        key.endsWith('.required') ? 'wymagane' : 'opcjonalne',
     } as any as HomeAssistant;
 
     if (!customElements.get('integration-card-editor')) {
@@ -141,9 +139,10 @@ describe('editor.ts', () => {
       );
       expect(el.outerHTML).to.equal('<ha-form></ha-form>');
       const computeLabel = (el as any).computeLabel;
+      expect(hass).to.not.have.property('localize');
       expect(
         computeLabel({ name: 'integration', label: 'editor.integration' }, hass),
-      ).to.equal('Integracja (opcjonalne)');
+      ).to.equal('Integracja');
 
       // Restore stub
       taskRenderStub.restore();
