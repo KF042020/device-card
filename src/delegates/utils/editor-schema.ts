@@ -2,10 +2,10 @@ import type { Config } from '@device/types';
 import type { HaFormSchema } from '@homeassistant-extras/hass/components/ha-form/types';
 import type { IntegrationManifest } from '@homeassistant-extras/hass/data/integration';
 import type { HomeAssistant } from '@homeassistant-extras/hass/types';
-import { localize, type TranslationKey } from '@localize/localize';
+import { localize } from '@localize/localize';
 import { getDeviceEntities } from './card-entities';
 
-type EditorSchema = HaFormSchema<TranslationKey>;
+type EditorSchema = HaFormSchema;
 
 const sectionOptions = (hass: HomeAssistant) => [
   { label: localize(hass, 'sections.controls'), value: 'controls' },
@@ -17,34 +17,34 @@ const sectionOptions = (hass: HomeAssistant) => [
 /**
  * Common interaction settings shared by Device Card and Integration Card.
  */
-const INTERACTIONS_SCHEMA: EditorSchema = {
+const interactionsSchema = (hass: HomeAssistant): EditorSchema => ({
   name: 'interactions',
-  label: 'editor.interactions',
+  label: localize(hass, 'editor.interactions'),
   type: 'expandable',
   flatten: true,
   icon: 'mdi:gesture-tap',
   schema: [
     {
       name: 'tap_action',
-      label: 'editor.tap_action',
+      label: localize(hass, 'editor.tap_action'),
       selector: { ui_action: {} },
     },
     {
       name: 'hold_action',
-      label: 'editor.hold_action',
+      label: localize(hass, 'editor.hold_action'),
       selector: { ui_action: {} },
     },
     {
       name: 'double_tap_action',
-      label: 'editor.double_tap_action',
+      label: localize(hass, 'editor.double_tap_action'),
       selector: { ui_action: {} },
     },
   ],
-};
+});
 
 const contentSchema = (hass: HomeAssistant): EditorSchema => ({
   name: 'content',
-  label: 'editor.content',
+  label: localize(hass, 'editor.content'),
   type: 'expandable',
   flatten: true,
   icon: 'mdi:text-short',
@@ -52,24 +52,24 @@ const contentSchema = (hass: HomeAssistant): EditorSchema => ({
     {
       name: 'title',
       required: false,
-      label: 'editor.card_title',
+      label: localize(hass, 'editor.card_title'),
       selector: { text: {} },
     },
     {
       name: 'icon',
       required: false,
-      label: 'editor.heading_icon',
+      label: localize(hass, 'editor.heading_icon'),
       selector: { icon: {} },
     },
     {
       name: 'preview_count',
       required: false,
-      label: 'editor.preview_count',
+      label: localize(hass, 'editor.preview_count'),
       selector: { text: { type: 'number' as const } },
     },
     {
       name: 'exclude_sections',
-      label: 'editor.sections_to_exclude',
+      label: localize(hass, 'editor.sections_to_exclude'),
       required: false,
       selector: {
         select: {
@@ -81,7 +81,7 @@ const contentSchema = (hass: HomeAssistant): EditorSchema => ({
     },
     {
       name: 'section_order',
-      label: 'editor.section_display_order',
+      label: localize(hass, 'editor.section_display_order'),
       required: false,
       selector: {
         select: {
@@ -96,7 +96,7 @@ const contentSchema = (hass: HomeAssistant): EditorSchema => ({
 
 const sortSchema = (hass: HomeAssistant): EditorSchema => ({
   name: 'sort',
-  label: 'editor.sort_options',
+  label: localize(hass, 'editor.sort_options'),
   type: 'expandable',
   flatten: false,
   icon: 'mdi:sort',
@@ -107,7 +107,7 @@ const sortSchema = (hass: HomeAssistant): EditorSchema => ({
       schema: [
         {
           name: 'type',
-          label: 'editor.sort_type',
+          label: localize(hass, 'editor.sort_type'),
           required: true,
           selector: {
             select: {
@@ -126,7 +126,7 @@ const sortSchema = (hass: HomeAssistant): EditorSchema => ({
         },
         {
           name: 'direction',
-          label: 'editor.sort_direction',
+          label: localize(hass, 'editor.sort_direction'),
           selector: {
             select: {
               options: [
@@ -153,7 +153,7 @@ const layoutSchema = (
   integration?: string,
 ): EditorSchema => ({
   name: 'layout',
-  label: 'editor.integration_layout',
+  label: localize(hass, 'editor.integration_layout'),
   type: 'expandable',
   flatten: true,
   icon: 'mdi:view-grid-plus',
@@ -165,7 +165,7 @@ const layoutSchema = (
         {
           name: 'columns',
           required: false,
-          label: 'editor.number_of_columns',
+          label: localize(hass, 'editor.number_of_columns'),
           selector: {
             number: {
               min: 1,
@@ -176,14 +176,14 @@ const layoutSchema = (
         },
         {
           name: 'hide_integration_title',
-          label: 'editor.hide_title',
+          label: localize(hass, 'editor.hide_title'),
           selector: { boolean: {} },
         },
       ],
     },
     {
       name: 'include_devices',
-      label: 'editor.devices_to_include',
+      label: localize(hass, 'editor.devices_to_include'),
       required: false,
       selector: {
         device: {
@@ -194,7 +194,7 @@ const layoutSchema = (
     },
     {
       name: 'exclude_devices',
-      label: 'editor.devices_to_exclude',
+      label: localize(hass, 'editor.devices_to_exclude'),
       required: false,
       selector: {
         device: {
@@ -205,7 +205,7 @@ const layoutSchema = (
     },
     {
       name: 'sort_devices',
-      label: 'editor.device_sort',
+      label: localize(hass, 'editor.device_sort'),
       type: 'expandable',
       flatten: false,
       icon: 'mdi:sort',
@@ -216,7 +216,7 @@ const layoutSchema = (
           schema: [
             {
               name: 'type',
-              label: 'editor.sort_by',
+              label: localize(hass, 'editor.sort_by'),
               required: true,
               selector: {
                 select: {
@@ -229,7 +229,7 @@ const layoutSchema = (
             },
             {
               name: 'direction',
-              label: 'editor.sort_direction',
+              label: localize(hass, 'editor.sort_direction'),
               selector: {
                 select: {
                   options: [
@@ -259,14 +259,14 @@ const featuresSchema = (
   entities?: string[],
 ): EditorSchema => ({
   name: 'features',
-  label: 'editor.features',
+  label: localize(hass, 'editor.features'),
   type: 'expandable',
   flatten: true,
   icon: 'mdi:list-box',
   schema: [
     {
       name: 'features',
-      label: 'editor.enable_features',
+      label: localize(hass, 'editor.enable_features'),
       required: false,
       selector: {
         select: {
@@ -319,7 +319,7 @@ const featuresSchema = (
     },
     {
       name: 'exclude_entities',
-      label: 'editor.entities_to_exclude',
+      label: localize(hass, 'editor.entities_to_exclude'),
       required: false,
       selector: {
         entity: {
@@ -331,7 +331,7 @@ const featuresSchema = (
     },
     {
       name: 'inverse_percent',
-      label: 'editor.entities_with_inverted_percent_colors',
+      label: localize(hass, 'editor.entities_with_inverted_percent_colors'),
       required: false,
       selector: {
         entity: {
@@ -376,13 +376,13 @@ export const getIntegrationSchema = async (
         },
       },
       required: true,
-      label: 'editor.integration',
+      label: localize(hass, 'editor.integration'),
     },
     contentSchema(hass),
     layoutSchema(hass, integration),
     featuresSchema(hass, integration),
     sortSchema(hass),
-    INTERACTIONS_SCHEMA,
+    interactionsSchema(hass),
   ];
 };
 
@@ -404,12 +404,12 @@ export const getDeviceSchema = (
       name: 'device_id',
       selector: { device: {} },
       required: false,
-      label: 'editor.device',
+      label: localize(hass, 'editor.device'),
     },
     {
       name: 'entity_id',
       required: false,
-      label: 'editor.entity',
+      label: localize(hass, 'editor.entity'),
       selector: {
         entity: { multiple: false },
       },
@@ -417,6 +417,6 @@ export const getDeviceSchema = (
     contentSchema(hass),
     featuresSchema(hass, undefined, entities),
     sortSchema(hass),
-    INTERACTIONS_SCHEMA,
+    interactionsSchema(hass),
   ];
 };
