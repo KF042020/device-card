@@ -2,14 +2,13 @@ import { getDeviceSchema } from '@delegates/utils/editor-schema';
 import { fireEvent } from '@homeassistant-extras/hass/common/dom/fire_event';
 import '@homeassistant-extras/hass/panels/lovelace/editor/hui-element-editor';
 import type { HomeAssistant } from '@homeassistant-extras/hass/types';
-import { computeEditorLabel } from '@localize/localize';
+import { createComputeEditorLabel } from '@localize/localize';
 import { html, LitElement, nothing, type TemplateResult } from 'lit';
 import { state } from 'lit/decorators.js';
 import type { Config } from './types';
 
-const computeLabel = computeEditorLabel;
-
 export class DeviceCardEditor extends LitElement {
+  private _computeLabel = createComputeEditorLabel(() => this.hass);
   /**
    * Card configuration object
    */
@@ -36,7 +35,7 @@ export class DeviceCardEditor extends LitElement {
         .hass=${this.hass}
         .data=${this._config}
         .schema=${getDeviceSchema(this.hass, this._config)}
-        .computeLabel=${computeLabel}
+        .computeLabel=${this._computeLabel}
         @value-changed=${this._valueChanged}
       ></ha-form>
     `;
