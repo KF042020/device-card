@@ -68,7 +68,7 @@ export const renderSection = (
     ${rowTemplates}
     ${
       needsExpansion && !isCompact
-        ? showMore(entities, sectionExpanded, size, onToggleSection)
+        ? showMore(hass, entities, sectionExpanded, size, onToggleSection)
         : nothing
     }
   </div>`;
