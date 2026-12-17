@@ -27,7 +27,6 @@ export const localize = createLocalize<TranslationKey>({
  * Do not use hass.localize here: Home Assistant does not expose that method
  * on the runtime hass object supplied to custom card editors.
  */
-export const computeEditorLabel = (
-  schema: HaFormSchema<TranslationKey>,
-  hass: HomeAssistant,
-): string => (schema.label ? localize(hass, schema.label) : '');
+export const createComputeEditorLabel = (getHass: () => HomeAssistant) =>
+  (schema: HaFormSchema<TranslationKey>): string =>
+    schema.label ? localize(getHass(), schema.label) : '';
