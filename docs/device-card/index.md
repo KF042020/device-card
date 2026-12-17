@@ -134,6 +134,7 @@ The card will automatically:
 ## Supported Languages
 
 - **English** (en) – Default
+- **Polish** (pl) – Polski
 - **French** (fr) – Français
 - **Portuguese** (pt) – Português
 - **Russian** (ru) – Русский
