@@ -56,7 +56,7 @@ Translation keys are derived automatically from `en.json`. You do not need to up
 
 ### Step 3: Update Documentation
 
-Add your language to the supported languages list in this file and in `README.md` if applicable.
+Add your language to the supported languages list in this file and in `docs/device-card/index.md`. Update `README.md` as well if it contains a language list.
 
 ### Step 4: Test Your Translation
 
