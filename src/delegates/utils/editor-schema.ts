@@ -213,7 +213,7 @@ const layoutSchema = (
         {
           type: 'grid',
           name: '',
-              schema: [
+          schema: [
             {
               name: 'type',
               label: 'editor.sort_by',
