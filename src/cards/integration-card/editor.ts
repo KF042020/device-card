@@ -1,15 +1,14 @@
 import { getIntegrationSchema } from '@delegates/utils/editor-schema';
 import { fireEvent } from '@homeassistant-extras/hass/common/dom/fire_event';
-import { createComputeLabel } from '@homeassistant-extras/hass/localize/ha-form';
 import '@homeassistant-extras/hass/panels/lovelace/editor/hui-element-editor';
 import type { HomeAssistant } from '@homeassistant-extras/hass/types';
-import { localize } from '@localize/localize';
+import { computeEditorLabel } from '@localize/localize';
 import { Task } from '@lit/task';
 import { html, LitElement, nothing, type TemplateResult } from 'lit';
 import { state } from 'lit/decorators.js';
 import type { Config } from './types';
 
-const computeLabel = createComputeLabel(localize);
+const computeLabel = computeEditorLabel;
 
 export class IntegrationCardEditor extends LitElement {
   /**
