@@ -12,7 +12,8 @@
     "hold_for_device": "Hold to open device page",
     "device_card_suggestion": "Device card",
     "device_card_suggestion_with_entity": "Device card with entity state",
-    "integration_card_suggestion": "Integration card"
+    "integration_card_suggestion": "Integration card",
+    "show_more": "Show {count} more..."
   },
   "sections": {
     "controls": "Controls",
