@@ -56,12 +56,15 @@ Translation keys are derived automatically from `en.json`. You do not need to up
 
 ### Step 3: Update Documentation
 
-Add your language to the supported languages list in this file and in `README.md` if applicable.
+Add your language to the supported languages list in this file and in `docs/device-card/index.md`. Update `README.md` as well if it contains a language list.
 
 ### Step 4: Test Your Translation
 
-1. Change your Home Assistant language to your translated language
-2. Confirm all text appears correctly and fits within the card layout
+1. Confirm that every key in `en.json` has a translated value in your language file and that the JSON is valid.
+2. Run the automated checks (`yarn pass`) and add or update tests for any new or changed UI text.
+3. Change your Home Assistant language to your translated language and inspect the card, both visual editors, card picker suggestions, and expandable section controls.
+4. Switch Home Assistant to English and confirm that the English text and fallback behavior work correctly.
+5. Check that translated labels fit the UI and read naturally in their actual context.
 
 ### Step 5: Submit Your Translation
 
@@ -69,6 +72,25 @@ Add your language to the supported languages list in this file and in `README.md
 2. Create a new branch for your translation
 3. Commit your changes with a descriptive message
 4. Open a Pull Request
+
+## Translating UI Text
+
+All text visible to users must come from the translation files. Do not hardcode user-facing English (or any other language) in TypeScript or Lit templates, including button text, labels, tooltips, empty-state messages, and expandable-section controls.
+
+- Add or update the key in `src/translations/en.json` first; this file defines the source keys and their intended meaning.
+- Add the corresponding translation to every language registered in `src/localize/localize.ts`.
+- Use the `localize(hass, 'namespace.key')` helper in components rather than embedding the text directly.
+- For dynamic values, keep the full phrase in the translation and replace a placeholder. This lets each language choose a natural word order without requiring grammar rules in the code.
+
+For example, the expandable-section footer uses a complete phrase with a count placeholder:
+
+```typescript
+localize(hass, 'card.show_more', '{count}', String(hiddenCount));
+```
+
+English and Polish can therefore use different natural wording (for example, `Show {count} more...` and `Pokaż jeszcze {count}...`) without code-side plural or numeral inflection.
+
+For labels in Home Assistant `ha-form` schemas, resolve translations while building the schema, when the current `hass` object is available. The `computeLabel` callback receives the schema; do not assume Home Assistant passes `hass` as a second callback argument.
 
 ## Translation Tips
 
@@ -94,8 +116,10 @@ Thank you for helping make the Device Card more accessible to everyone!
 | French               | fr     | 100%       | @warmfire540 |
 | Portuguese           | pt     | _progress_ | _your name_  |
 | Russian              | ru     | _progress_ | _your name_  |
-| Polish               | pl     | _progress_ | @KF042020    |
+| Polish               | pl     | 100%       | @KF042020    |
 | _Your language here_ | _code_ | _progress_ | _your name_  |
+
+_Completion percentages refer to coverage of the keys defined in `en.json`. All user-visible strings must also use the localization helper; check the rendered UI for hardcoded text that is not represented by a translation key._
 
 ## Files Overview
 
