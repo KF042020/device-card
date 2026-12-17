@@ -42,6 +42,9 @@ describe('editor.ts', () => {
     // Create mock HomeAssistant instance
     hass = {
       callWS: () => Promise.resolve([]),
+      language: 'pl',
+      localize: (key: string) =>
+        key.endsWith('.required') ? 'wymagane' : 'opcjonalne',
     } as any as HomeAssistant;
 
     if (!customElements.get('integration-card-editor')) {
@@ -137,6 +140,10 @@ describe('editor.ts', () => {
         handlers.complete(mockSchema) as TemplateResult,
       );
       expect(el.outerHTML).to.equal('<ha-form></ha-form>');
+      const computeLabel = (el as any).computeLabel;
+      expect(
+        computeLabel({ name: 'integration', label: 'editor.integration' }, hass),
+      ).to.equal('Integracja (opcjonalne)');
 
       // Restore stub
       taskRenderStub.restore();
