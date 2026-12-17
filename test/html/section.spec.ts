@@ -246,10 +246,11 @@ describe('section.ts', () => {
       renderSection(mockHass, mockConfig, mockSection, false, noopToggle);
 
       expect(showMoreStub.calledOnce).to.be.true;
-      expect(showMoreStub.firstCall.args[0]).to.equal(mockEntities);
-      expect(showMoreStub.firstCall.args[1]).to.be.false;
-      expect(showMoreStub.firstCall.args[2]).to.equal(1);
-      expect(showMoreStub.firstCall.args[3]).to.be.a('function');
+      expect(showMoreStub.firstCall.args[0]).to.equal(mockHass);
+      expect(showMoreStub.firstCall.args[1]).to.equal(mockEntities);
+      expect(showMoreStub.firstCall.args[2]).to.be.false;
+      expect(showMoreStub.firstCall.args[3]).to.equal(1);
+      expect(showMoreStub.firstCall.args[4]).to.be.a('function');
     });
 
     it('should not call showMore component when no expansion is needed', () => {
