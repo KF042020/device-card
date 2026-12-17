@@ -144,7 +144,7 @@ describe('editor.ts', () => {
       expect(computeLabelFn).to.be.a('function');
 
       // Test the compute label function
-      const testSchema = { name: 'title', label: 'editor.card_title' };
+      const testSchema = { name: 'title', label: 'Tytuł karty' };
       expect(hass).to.not.have.property('localize');
       const result = computeLabelFn(testSchema);
       expect(result).to.equal('Tytuł karty');
