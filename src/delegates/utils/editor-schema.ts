@@ -104,7 +104,6 @@ const sortSchema = (hass: HomeAssistant): EditorSchema => ({
     {
       type: 'grid',
       name: '',
-      label: '',
       schema: [
         {
           name: 'type',
@@ -162,7 +161,6 @@ const layoutSchema = (
     {
       type: 'grid',
       name: '',
-      label: '',
       schema: [
         {
           name: 'columns',
@@ -215,8 +213,7 @@ const layoutSchema = (
         {
           type: 'grid',
           name: '',
-          label: '',
-          schema: [
+              schema: [
             {
               name: 'type',
               label: 'editor.sort_by',
